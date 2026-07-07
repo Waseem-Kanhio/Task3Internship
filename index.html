@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Web Elements | DecodeLabs</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Google Fonts (optional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION / HEADER                       -->
+    <!-- ========================================= -->
+    <header class="header" role="banner">
+        <div class="container header__inner">
+            <div class="header__brand">
+                <span class="header__logo">◈</span>
+                <span class="header__title">DecodeLabs</span>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button
+                class="theme-toggle js-theme-toggle"
+                aria-label="Toggle dark mode"
+                title="Toggle dark mode"
+            >
+                <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+                <span class="theme-toggle__label">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================= -->
+    <!-- MAIN CONTENT                              -->
+    <!-- ========================================= -->
+    <main class="main" role="main">
+        <div class="container">
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <h1 class="hero__title">Interactive Web Elements</h1>
+                <p class="hero__subtitle">
+                    Engineering the Client-Side Nervous System
+                </p>
+                <div class="hero__badge">
+                    <span class="badge">Project 3</span>
+                    <span class="badge badge--outline">Batch 2026</span>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 1. COUNTER – Basic State Management        -->
+            <!-- ========================================= -->
+            <section class="card-section" aria-labelledby="counter-heading">
+                <h2 id="counter-heading" class="section-title">
+                    <span class="section-title__number">01</span>
+                    State Management: Counter
+                </h2>
+                <p class="section-desc">
+                    The IPO loop in action — click to increment, decrement, or reset the counter.
+                </p>
+
+                <div class="card card--counter">
+                    <div class="counter-display">
+                        <span class="counter-display__label">Current Count</span>
+                        <span class="counter-display__value js-counter-value" aria-live="polite">0</span>
+                    </div>
+
+                    <div class="counter-controls">
+                        <button class="btn btn--secondary js-counter-decrement" aria-label="Decrement">
+                            <span aria-hidden="true">−</span>
+                        </button>
+                        <button class="btn btn--primary js-counter-increment" aria-label="Increment">
+                            <span aria-hidden="true">+</span>
+                        </button>
+                        <button class="btn btn--outline js-counter-reset" aria-label="Reset">
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Feedback message -->
+                    <p class="counter-feedback js-counter-feedback" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 2. THEME TOGGLE – Class-based Styling     -->
+            <!-- ========================================= -->
+            <section class="card-section" aria-labelledby="theme-heading">
+                <h2 id="theme-heading" class="section-title">
+                    <span class="section-title__number">02</span>
+                    Visual State: Theme Toggle
+                </h2>
+                <p class="section-desc">
+                    Toggle the <code>.dark-mode</code> class on the <code>&lt;body&gt;</code>.
+                    Preference is saved to <code>localStorage</code>.
+                </p>
+
+                <div class="card card--theme">
+                    <div class="theme-preview">
+                        <div class="theme-preview__box">
+                            <span class="theme-preview__emoji" aria-hidden="true">☀️</span>
+                            <span class="theme-preview__label js-theme-label">Light Mode</span>
+                        </div>
+                        <button class="btn btn--primary js-theme-toggle-card" aria-label="Toggle theme">
+                            Toggle Theme
+                        </button>
+                    </div>
+                    <p class="theme-status js-theme-status" aria-live="polite">
+                        Current theme: <strong>light</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 3. DYNAMIC CONTENT – Node Creation        -->
+            <!-- ========================================= -->
+            <section class="card-section" aria-labelledby="dynamic-heading">
+                <h2 id="dynamic-heading" class="section-title">
+                    <span class="section-title__number">03</span>
+                    Dynamic Content: Node Creation
+                </h2>
+                <p class="section-desc">
+                    Add new items to the list using <code>document.createElement()</code> and
+                    <code>appendChild()</code>.
+                </p>
+
+                <div class="card card--dynamic">
+                    <div class="dynamic-input-group">
+                        <label for="item-input" class="visually-hidden">Enter item text</label>
+                        <input
+                            type="text"
+                            id="item-input"
+                            class="input js-item-input"
+                            placeholder="Enter item text..."
+                            aria-describedby="dynamic-help"
+                        />
+                        <button class="btn btn--primary js-add-item" aria-label="Add item">
+                            Add Item
+                        </button>
+                    </div>
+                    <p id="dynamic-help" class="form-help">
+                        Press <kbd>Enter</kbd> to add, or click the button.
+                    </p>
+
+                    <ul class="item-list js-item-list" aria-live="polite">
+                        <!-- Items will be injected here -->
+                        <li class="item-list__empty js-empty-message">No items yet. Add one above!</li>
+                    </ul>
+
+                    <div class="dynamic-actions">
+                        <button class="btn btn--outline js-clear-items" aria-label="Clear all items">
+                            Clear All
+                        </button>
+                        <span class="item-count js-item-count" aria-live="polite">0 items</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 4. TOGGLE SWITCH – ClassList.toggle()     -->
+            <!-- ========================================= -->
+            <section class="card-section" aria-labelledby="toggle-heading">
+                <h2 id="toggle-heading" class="section-title">
+                    <span class="section-title__number">04</span>
+                    Toggle Switch: <code>classList.toggle()</code>
+                </h2>
+                <p class="section-desc">
+                    A custom toggle switch that uses <code>classList.toggle()</code> and
+                    <code>is-active</code> state class.
+                </p>
+
+                <div class="card card--toggle">
+                    <div class="toggle-wrapper">
+                        <span class="toggle-label">Notifications</span>
+                        <button
+                            class="toggle-switch js-toggle-switch"
+                            role="switch"
+                            aria-checked="false"
+                            aria-label="Toggle notifications"
+                        >
+                            <span class="toggle-switch__slider"></span>
+                        </button>
+                        <span class="toggle-status js-toggle-status" aria-live="polite">Off</span>
+                    </div>
+                    <p class="toggle-feedback js-toggle-feedback" aria-live="polite">
+                        Notifications are <strong>off</strong>.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================= -->
+    <!-- FOOTER                                   -->
+    <!-- ========================================= -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer__inner">
+            <p class="footer__credit">
+                &copy; 2026 <strong>Made by Waseem Abbas Kanhio</strong> — Project 3: Interactive Web Elements
+            </p>
+            <p class="footer__tagline">Made by Waseem Abbas Kanhio</p>
+        </div>
+    </footer>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT                               -->
+    <!-- ========================================= -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>
